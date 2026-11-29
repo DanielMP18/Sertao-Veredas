@@ -1,11 +1,11 @@
 class_name ResultadoRodada
 extends RefCounted
 
-var numero_rodada: int
-var poluicao_antes: float
-var poluicao_gerada: float
-var poluicao_removida: float
-var poluicao_depois: float
-var dano_por_arvore: float
-var creditos_ganhos: int
-var mortas: int
+var numero_rodada: int = 0
+var poluicao_antes: float = 0.0
+var poluicao_gerada: float = 0.0
+var poluicao_removida: float = 0.0
+var poluicao_depois: float = 0.0
+var dano_por_arvore: float = 0.0
+var creditos_ganhos: int = 0
+var mortas: int = 0

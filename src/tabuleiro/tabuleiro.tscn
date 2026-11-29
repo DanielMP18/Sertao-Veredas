@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://dar57bd1162rx" path="res://src/tabuleiro/tabuleiro.gd" id="1_tabuleiro"]
+[ext_resource type="PackedScene" path="res://src/tabuleiro/celula.tscn" id="2_celula"]
+
+[node name="Tabuleiro" type="Control"]
+custom_minimum_size = Vector2(384, 384)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_tabuleiro")
+cena_celula = ExtResource("2_celula")
+
+[node name="Grade" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3

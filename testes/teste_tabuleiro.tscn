@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://testes/teste_tabuleiro.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://src/tabuleiro/tabuleiro.tscn" id="2_tabuleiro"]
+
+[node name="TesteTabuleiro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Margem" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Organizacao" type="VBoxContainer" parent="Margem"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Controles" type="HBoxContainer" parent="Margem/Organizacao"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BotaoDano" type="Button" parent="Margem/Organizacao/Controles"]
+layout_mode = 2
+text = "Dano 10"
+
+[node name="BotaoLimpar" type="Button" parent="Margem/Organizacao/Controles"]
+layout_mode = 2
+text = "Limpar tabuleiro"
+
+[node name="RotuloStatus" type="Label" parent="Margem/Organizacao"]
+layout_mode = 2
+
+[node name="Tabuleiro" parent="Margem/Organizacao" instance=ExtResource("2_tabuleiro")]
+layout_mode = 2
+size_flags_horizontal = 0

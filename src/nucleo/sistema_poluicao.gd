@@ -13,5 +13,26 @@ func resolver_rodada(
 	numero_rodada: int,
 	arvores: Array[ArvorePlantada]
 ) -> ResultadoRodada:
-	assert(false, "SistemaPoluicao.resolver_rodada ainda nao foi implementado.")
-	return null
+	var resultado := ResultadoRodada.new()
+	resultado.numero_rodada = numero_rodada
+	resultado.poluicao_antes = poluicao_atual
+	resultado.poluicao_gerada = (
+		_config.poluicao_base_por_rodada
+		+ _config.crescimento_poluicao_por_rodada * (numero_rodada - 1)
+	)
+
+	var poluicao_disponivel := poluicao_atual + resultado.poluicao_gerada
+	var purificacao_total: float = 0.0
+	for arvore in arvores:
+		if arvore != null and not arvore.esta_morta():
+			purificacao_total += arvore.dados.purificacao
+
+	resultado.poluicao_removida = minf(purificacao_total, poluicao_disponivel)
+	resultado.poluicao_depois = poluicao_disponivel - resultado.poluicao_removida
+	if resultado.poluicao_depois > _config.limite_vitoria_poluicao:
+		resultado.dano_por_arvore = resultado.poluicao_depois * _config.dano_por_poluicao
+	resultado.creditos_ganhos = (
+		_config.creditos_por_rodada
+		+ int(resultado.poluicao_removida * _config.creditos_por_poluicao_removida)
+	)
+	return resultado

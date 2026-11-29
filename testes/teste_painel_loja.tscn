@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://testes/teste_painel_loja.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://src/loja/painel_loja.tscn" id="2_painel"]
+
+[node name="TestePainelLoja" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Margem" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Organizacao" type="VBoxContainer" parent="Margem"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Controles" type="HBoxContainer" parent="Margem/Organizacao"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RotuloCreditos" type="Label" parent="Margem/Organizacao/Controles"]
+layout_mode = 2
+text = "Créditos simulados:"
+
+[node name="CampoCreditos" type="SpinBox" parent="Margem/Organizacao/Controles"]
+layout_mode = 2
+max_value = 9999.0
+value = 30.0
+
+[node name="BotaoAplicar" type="Button" parent="Margem/Organizacao/Controles"]
+layout_mode = 2
+text = "Aplicar créditos"
+
+[node name="BotaoLimpar" type="Button" parent="Margem/Organizacao/Controles"]
+layout_mode = 2
+text = "Limpar seleção"
+
+[node name="RotuloStatus" type="Label" parent="Margem/Organizacao"]
+layout_mode = 2
+text = "Nenhuma árvore selecionada."
+
+[node name="PainelLoja" parent="Margem/Organizacao" instance=ExtResource("2_painel")]
+layout_mode = 2
+size_flags_horizontal = 0

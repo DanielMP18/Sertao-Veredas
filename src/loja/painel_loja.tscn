@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://bx60o6h0fjuc7" path="res://src/loja/painel_loja.gd" id="1_painel"]
+[ext_resource type="PackedScene" path="res://src/loja/item_loja.tscn" id="2_item"]
+
+[node name="PainelLoja" type="PanelContainer"]
+custom_minimum_size = Vector2(280, 0)
+script = ExtResource("1_painel")
+cena_item = ExtResource("2_item")
+
+[node name="Margem" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Conteudo" type="VBoxContainer" parent="Margem"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Margem/Conteudo"]
+layout_mode = 2
+text = "Loja de Sementes"
+
+[node name="ListaItens" type="VBoxContainer" parent="Margem/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 6

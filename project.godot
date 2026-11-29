@@ -28,7 +28,7 @@ project/assembly_name="Sertão Veredas"
 
 [gui]
 
-theme/custom="uid://cwiwfbo35h8ah"
+theme/custom="uid://dephlrpi2gshh"
 
 [physics]
 
@@ -38,3 +38,4 @@ theme/custom="uid://cwiwfbo35h8ah"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+

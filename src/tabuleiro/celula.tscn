@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://ci5nly0so5n78" path="res://src/tabuleiro/celula.gd" id="1_celula"]
+
+[node name="Celula" type="Button"]
+custom_minimum_size = Vector2(120, 120)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Vazio"
+script = ExtResource("1_celula")

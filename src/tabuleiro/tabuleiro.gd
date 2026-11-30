@@ -3,31 +3,75 @@ extends Control
 
 signal celula_pressionada(indice: int)
 
+@export var colunas: int = 3
+@export var linhas: int = 3
+@export var cena_celula: PackedScene
+
+var _celulas: Array[Celula] = []
+
+@onready var _grade: GridContainer = $Grade
+
+
+func _ready() -> void:
+	_grade.columns = colunas
+	for indice_celula: int in colunas * linhas:
+		var celula: Celula = cena_celula.instantiate()
+		celula.configurar(indice_celula)
+		celula.clicada.connect(_ao_clicar_celula)
+		_grade.add_child(celula)
+		_celulas.append(celula)
+
 
 func plantar_arvore(indice: int, arvore: ArvorePlantada) -> bool:
-	assert(false, "Tabuleiro.plantar_arvore ainda nao foi implementado.")
-	return false
+	if not celula_vazia(indice):
+		return false
+	_celulas[indice].definir_arvore(arvore)
+	return true
 
 
 func celula_vazia(indice: int) -> bool:
-	assert(false, "Tabuleiro.celula_vazia ainda nao foi implementado.")
-	return false
+	if not _indice_valido(indice):
+		return false
+	return _celulas[indice].esta_vazia()
 
 
 func obter_arvores() -> Array[ArvorePlantada]:
-	assert(false, "Tabuleiro.obter_arvores ainda nao foi implementado.")
-	return []
+	var arvores: Array[ArvorePlantada] = []
+	for celula: Celula in _celulas:
+		var arvore := celula.obter_arvore()
+		if arvore != null and not arvore.esta_morta():
+			arvores.append(arvore)
+	return arvores
 
 
 func aplicar_dano(quantidade: float) -> Array[ArvorePlantada]:
-	assert(false, "Tabuleiro.aplicar_dano ainda nao foi implementado.")
-	return []
+	var mortas: Array[ArvorePlantada] = []
+	if quantidade <= 0.0:
+		return mortas
+
+	for celula: Celula in _celulas:
+		var arvore := celula.obter_arvore()
+		if arvore == null:
+			continue
+		arvore.receber_dano(quantidade)
+		if arvore.esta_morta():
+			celula.remover_arvore()
+			mortas.append(arvore)
+	return mortas
 
 
 func quantidade_arvores() -> int:
-	assert(false, "Tabuleiro.quantidade_arvores ainda nao foi implementado.")
-	return 0
+	return obter_arvores().size()
 
 
 func limpar() -> void:
-	assert(false, "Tabuleiro.limpar ainda nao foi implementado.")
+	for celula: Celula in _celulas:
+		celula.remover_arvore()
+
+
+func _indice_valido(indice: int) -> bool:
+	return indice >= 0 and indice < _celulas.size()
+
+
+func _ao_clicar_celula(indice: int) -> void:
+	celula_pressionada.emit(indice)

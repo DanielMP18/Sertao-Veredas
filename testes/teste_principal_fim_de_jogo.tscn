@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://f6luse2jmiuj"]
+
+[ext_resource type="PackedScene" uid="uid://b142m5pe3x0k5" path="res://src/interface/painel_fim_de_jogo.tscn" id="1_5risb"]
+[ext_resource type="Script" uid="uid://c6ndcpr0e3uk5" path="res://testes/teste_principal_fim_de_jogo.gd" id="1_h0p8u"]
+
+[node name="TestePrincipalFimDeJogo" type="Control" unique_id=1498874447]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h0p8u")
+
+[node name="PainelFimDeJogo" parent="." unique_id=1829169387 instance=ExtResource("1_5risb")]
+layout_mode = 1

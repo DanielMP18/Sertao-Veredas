@@ -53,30 +53,35 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Avançar Rodada"
 
-[node name="RotuloResumo" type="Label" parent="." unique_id=1326999446]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -26.0
-offset_right = 40.0
-grow_vertical = 0
-
-[node name="RotuloMensagem" type="Label" parent="." unique_id=2096646947]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -26.0
-offset_right = 20.0
-grow_horizontal = 2
-grow_vertical = 0
-
 [node name="TimerMensagem" type="Timer" parent="." unique_id=2030951933]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="Rodape" type="MarginContainer" parent="." unique_id=1888154908]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Textos" type="VBoxContainer" parent="Rodape" unique_id=186842011]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="RotuloMensagem" type="Label" parent="Rodape/Textos" unique_id=2096646947]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RotuloResumo" type="Label" parent="Rodape/Textos" unique_id=1326999446]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3

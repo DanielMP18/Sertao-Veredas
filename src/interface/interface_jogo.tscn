@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://c5t68gp7kiica"]
+
+[ext_resource type="Script" uid="uid://bgfsjkj6bess2" path="res://src/interface/interface_jogo.gd" id="1_q62ye"]
+
+[node name="InterfaceJogo" type="Control" unique_id=2127841790]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_q62ye")
+metadata/_edit_use_anchors_ = true
+
+[node name="Margens" type="PanelContainer" parent="." unique_id=1746724676]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+
+[node name="Margens" type="MarginContainer" parent="Margens" unique_id=258678958]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Linha" type="HBoxContainer" parent="Margens/Margens" unique_id=459155904]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="RotuloRodada" type="Label" parent="Margens/Margens/Linha" unique_id=1487325040]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RotuloCreditos" type="Label" parent="Margens/Margens/Linha" unique_id=1311039877]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RotuloPoluicao" type="Label" parent="Margens/Margens/Linha" unique_id=4437209]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Espacador" type="Control" parent="Margens/Margens/Linha" unique_id=1939885096]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="BotaoAvancar" type="Button" parent="Margens/Margens/Linha" unique_id=2086227191]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Avançar Rodada"
+
+[node name="RotuloResumo" type="Label" parent="." unique_id=1326999446]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="RotuloMensagem" type="Label" parent="." unique_id=2096646947]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -26.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TimerMensagem" type="Timer" parent="." unique_id=2030951933]
+unique_name_in_owner = true
+one_shot = true

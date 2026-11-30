@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dbj0304mpqpyx"]
+
+[ext_resource type="Script" uid="uid://bb1fvk3oneaih" path="res://testes/teste_principal_interface.gd" id="1_g8fcg"]
+[ext_resource type="PackedScene" uid="uid://c5t68gp7kiica" path="res://src/interface/interface_jogo.tscn" id="2_uw106"]
+
+[node name="TestePrincipalInterface" type="Control" unique_id=615011317]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g8fcg")
+
+[node name="InterfaceJogo" parent="." unique_id=2127841790 instance=ExtResource("2_uw106")]
+layout_mode = 1

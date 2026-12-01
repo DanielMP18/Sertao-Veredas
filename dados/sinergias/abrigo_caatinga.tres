@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DadosSinergia" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/nucleo/dados_sinergia.gd" id="1_dados"]
+[ext_resource type="Script" path="res://src/nucleo/patamar_sinergia.gd" id="2_patamar"]
+
+[sub_resource type="Resource" id="PatamarSinergia_2"]
+script = ExtResource("2_patamar")
+quantidade_minima = 2
+reducao_dano_percentual = 0.25
+resumo_efeito = "-25% dano nas Baraúnas"
+
+[resource]
+script = ExtResource("1_dados")
+id = &"abrigo_caatinga"
+nome = "Abrigo da Caatinga"
+descricao = "Umburana e Baraúna juntas protegem as Baraúnas contra o dano da poluição."
+tipo = 1
+especies_requeridas = Array[StringName]([&"umburana", &"barauna"])
+alcance = 2
+especie_alvo = &"barauna"
+patamares = Array[ExtResource("2_patamar")]([SubResource("PatamarSinergia_2")])

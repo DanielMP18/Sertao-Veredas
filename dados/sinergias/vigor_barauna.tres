@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DadosSinergia" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/nucleo/dados_sinergia.gd" id="1_dados"]
+[ext_resource type="Script" path="res://src/nucleo/patamar_sinergia.gd" id="2_patamar"]
+
+[sub_resource type="Resource" id="PatamarSinergia_2"]
+script = ExtResource("2_patamar")
+quantidade_minima = 2
+bonus_purificacao_percentual = 0.15
+resumo_efeito = "+15% purificação (Baraúna)"
+
+[sub_resource type="Resource" id="PatamarSinergia_4"]
+script = ExtResource("2_patamar")
+quantidade_minima = 4
+bonus_purificacao_percentual = 0.35
+resumo_efeito = "+35% purificação (Baraúna)"
+
+[resource]
+script = ExtResource("1_dados")
+id = &"vigor_barauna"
+nome = "Vigor da Baraúna"
+descricao = "Baraúnas potencializam a purificação de CO₂ da própria espécie."
+tipo = 0
+especies_requeridas = Array[StringName]([&"barauna"])
+alcance = 1
+patamares = Array[ExtResource("2_patamar")]([SubResource("PatamarSinergia_2"), SubResource("PatamarSinergia_4")])

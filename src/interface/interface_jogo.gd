@@ -14,6 +14,7 @@ var _estado: EstadoJogo
 @onready var rotulo_resumo: Label = %RotuloResumo
 @onready var rotulo_mensagem: Label = %RotuloMensagem
 @onready var timer_mensagem: Timer = %TimerMensagem
+@onready var lista_sinergias: VBoxContainer = %ListaSinergias
 
 
 func _ready() -> void:
@@ -30,27 +31,33 @@ func vincular_estado(estado: EstadoJogo) -> void:
 		_estado.poluicao_alterada.disconnect(_exibir_poluicao)
 		_estado.rodada_alterada.disconnect(_exibir_rodada)
 		_estado.situacao_alterada.disconnect(_ao_alterar_situacao)
+		_estado.sinergias_alteradas.disconnect(_exibir_sinergias)
 	_estado = estado
 
 	_exibir_creditos(estado.creditos)
 	_exibir_poluicao(estado.poluicao)
 	_exibir_rodada(estado.rodada)
 	_ao_alterar_situacao(estado.situacao)
+	_exibir_sinergias(estado.resumo_sinergias)
 
 	estado.creditos_alterados.connect(_exibir_creditos)
 	estado.poluicao_alterada.connect(_exibir_poluicao)
 	estado.rodada_alterada.connect(_exibir_rodada)
 	estado.situacao_alterada.connect(_ao_alterar_situacao)
+	estado.sinergias_alteradas.connect(_exibir_sinergias)
 
 
 func mostrar_resultado_rodada(resultado: ResultadoRodada) -> void:
-	rotulo_resumo.text = "Rodada %d: +%.0f gerada, -%.0f removida, %d árvore(s) morta(s), +%d créditos" % [
+	var resumo := "Rodada %d: +%.0f gerada, -%.0f removida, %d árvore(s) morta(s), +%d créditos" % [
 		resultado.numero_rodada,
 		resultado.poluicao_gerada,
 		resultado.poluicao_removida,
 		resultado.mortas,
 		resultado.creditos_ganhos,
 	]
+	if resultado.sinergias_ativas.size() > 0:
+		resumo += " | Sinergias: %s" % ", ".join(resultado.sinergias_ativas)
+	rotulo_resumo.text = resumo
 
 
 func mostrar_mensagem(texto: String) -> void:
@@ -84,3 +91,48 @@ func _ao_pressionar_avancar() -> void:
 
 func _ao_expirar_mensagem() -> void:
 	rotulo_mensagem.text = ""
+
+
+func _exibir_sinergias(resumo: ResumoSinergias) -> void:
+	if lista_sinergias == null:
+		return
+
+	for filho: Node in lista_sinergias.get_children():
+		filho.queue_free()
+
+	if resumo == null:
+		_adicionar_item_sinergia("Plante árvores para ativar sinergias.", Color(0.42, 0.36, 0.28))
+		return
+
+	var exibidas: int = 0
+	for estado_sinergia: EstadoSinergia in resumo.ativas:
+		var texto := "%s (%s)\n%s" % [
+			estado_sinergia.dados.nome,
+			estado_sinergia.texto_progresso(),
+			estado_sinergia.texto_efeito(),
+		]
+		_adicionar_item_sinergia(texto, Color(0.16, 0.36, 0.12))
+		exibidas += 1
+
+	for estado_sinergia: EstadoSinergia in resumo.estados:
+		if estado_sinergia.esta_ativa() or estado_sinergia.contagem_atual <= 0:
+			continue
+		var texto := "%s (%s)" % [
+			estado_sinergia.dados.nome,
+			estado_sinergia.texto_progresso(),
+		]
+		_adicionar_item_sinergia(texto, Color(0.42, 0.36, 0.28))
+		exibidas += 1
+
+	if exibidas == 0:
+		_adicionar_item_sinergia("Plante árvores para ativar sinergias.", Color(0.42, 0.36, 0.28))
+
+
+func _adicionar_item_sinergia(texto: String, cor: Color) -> void:
+	var rotulo := Label.new()
+	rotulo.text = texto
+	rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rotulo.add_theme_font_size_override(&"font_size", 14)
+	rotulo.add_theme_color_override(&"font_color", cor)
+	lista_sinergias.add_child(rotulo)

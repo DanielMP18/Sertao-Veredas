@@ -2,6 +2,7 @@ extends Node
 
 const CONFIG_JOGO := preload("res://dados/config_jogo.tres")
 const CATALOGO := preload("res://dados/arvores/catalogo_arvores.tres")
+const CATALOGO_SINERGIAS := preload("res://dados/sinergias/catalogo_sinergias.tres")
 const CEUS: Array[Texture2D] = [
 	preload("res://assets/arte/cenario/ceu_limpo.png"),
 	preload("res://assets/arte/cenario/ceu_baixa.png"),
@@ -26,7 +27,7 @@ const TONS_FABRICA: Array[Color] = [
 
 
 func _ready() -> void:
-	gerenciador.configurar(CONFIG_JOGO, tabuleiro, CATALOGO)
+	gerenciador.configurar(CONFIG_JOGO, tabuleiro, CATALOGO, CATALOGO_SINERGIAS)
 	loja.configurar(CATALOGO)
 	interface.vincular_estado(gerenciador.estado)
 	loja.atualizar_disponibilidade(gerenciador.estado.creditos)

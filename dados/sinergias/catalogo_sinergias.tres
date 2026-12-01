@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CatalogoSinergias" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://src/nucleo/catalogo_sinergias.gd" id="1_catalogo"]
+[ext_resource type="Script" path="res://src/nucleo/dados_sinergia.gd" id="2_dados"]
+[ext_resource type="Resource" path="res://dados/sinergias/muralha_umburana.tres" id="3_muralha"]
+[ext_resource type="Resource" path="res://dados/sinergias/vigor_barauna.tres" id="4_vigor"]
+[ext_resource type="Resource" path="res://dados/sinergias/colheita_aroeira.tres" id="5_colheita"]
+[ext_resource type="Resource" path="res://dados/sinergias/abrigo_caatinga.tres" id="6_abrigo"]
+[ext_resource type="Resource" path="res://dados/sinergias/vereda_viva.tres" id="7_vereda"]
+
+[resource]
+script = ExtResource("1_catalogo")
+sinergias = Array[ExtResource("2_dados")]([ExtResource("3_muralha"), ExtResource("4_vigor"), ExtResource("5_colheita"), ExtResource("6_abrigo"), ExtResource("7_vereda")])
+multiplicador_dano_minimo = 0.35

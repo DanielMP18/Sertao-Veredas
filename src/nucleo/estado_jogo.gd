@@ -8,6 +8,7 @@ signal poluicao_alterada(valor: float)
 signal rodada_alterada(valor: int)
 signal arvore_selecionada_alterada(arvore: DadosArvore)
 signal situacao_alterada(situacao: Situacao)
+signal sinergias_alteradas(resumo: ResumoSinergias)
 
 var creditos: int = 0:
 	set(valor):
@@ -44,6 +45,11 @@ var situacao: Situacao = Situacao.JOGANDO:
 		situacao = valor
 		situacao_alterada.emit(situacao)
 
+var resumo_sinergias: ResumoSinergias = ResumoSinergias.new():
+	set(valor):
+		resumo_sinergias = valor
+		sinergias_alteradas.emit(resumo_sinergias)
+
 
 func reiniciar(config: ConfigJogo) -> void:
 	creditos = config.creditos_iniciais
@@ -51,3 +57,4 @@ func reiniciar(config: ConfigJogo) -> void:
 	rodada = 1
 	arvore_selecionada = null
 	situacao = Situacao.JOGANDO
+	resumo_sinergias = ResumoSinergias.new()

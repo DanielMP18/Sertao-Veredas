@@ -1,9 +1,15 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://bunqyt6mmu0vb"]
 
-[ext_resource type="Script" path="res://src/principal/tela_abertura.gd" id="1_tela"]
-[ext_resource type="Texture2D" path="res://assets/arte/cenario/ceu_limpo.png" id="2_ceu"]
+[ext_resource type="Script" uid="uid://cv3tt37um4fs7" path="res://src/principal/tela_abertura.gd" id="1_tela"]
+[ext_resource type="Texture2D" uid="uid://dlfjr5n4xjwqi" path="res://assets/arte/cenario/ceu_limpo.png" id="2_ceu"]
+[ext_resource type="FontFile" uid="uid://ixkrjxufp5hm" path="res://assets/fontes/BridgeParapet.ttf" id="3_xaedn"]
+[ext_resource type="FontFile" uid="uid://fuam561bo6h7" path="res://assets/fontes/BoldPixels.ttf" id="4_28isu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_abertura"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
 bg_color = Color(0.96, 0.92, 0.82, 0.97)
 border_width_left = 3
 border_width_top = 3
@@ -14,12 +20,8 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 28.0
-content_margin_top = 22.0
-content_margin_right = 28.0
-content_margin_bottom = 22.0
 
-[node name="TelaAbertura" type="Control"]
+[node name="TelaAbertura" type="Control" unique_id=1896896131]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +30,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tela")
 
-[node name="Fundo" type="TextureRect" parent="."]
+[node name="Fundo" type="TextureRect" parent="." unique_id=462031733]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -41,7 +43,7 @@ texture = ExtResource("2_ceu")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Sombra" type="ColorRect" parent="."]
+[node name="Sombra" type="ColorRect" parent="." unique_id=1390152591]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,7 +53,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.05, 0.06, 0.04, 0.62)
 
-[node name="Centro" type="CenterContainer" parent="."]
+[node name="Centro" type="CenterContainer" parent="." unique_id=1386198326]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,55 +62,54 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Caixa" type="PanelContainer" parent="Centro"]
+[node name="Caixa" type="PanelContainer" parent="Centro" unique_id=2080189650]
 custom_minimum_size = Vector2(1040, 620)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_abertura")
 
-[node name="Conteudo" type="VBoxContainer" parent="Centro/Caixa"]
+[node name="Conteudo" type="VBoxContainer" parent="Centro/Caixa" unique_id=1709278225]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Titulo" type="Label" parent="Centro/Caixa/Conteudo"]
+[node name="Titulo" type="Label" parent="Centro/Caixa/Conteudo" unique_id=219525147]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.16, 0.24, 0.11, 1)
 theme_override_font_sizes/font_size = 26
 text = "A Caatinga"
 horizontal_alignment = 1
 
-[node name="TextoAbertura" type="RichTextLabel" parent="Centro/Caixa/Conteudo"]
+[node name="TextoAbertura" type="RichTextLabel" parent="Centro/Caixa/Conteudo" unique_id=1795203727]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 450)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/default_color = Color(0.18, 0.14, 0.09, 1)
-theme_override_font_sizes/normal_font_size = 20
-autowrap_mode = 3
-scroll_active = true
-fit_content = false
 mouse_filter = 2
+theme_override_colors/default_color = Color(0.18, 0.14, 0.09, 1)
+theme_override_fonts/normal_font = ExtResource("3_xaedn")
+theme_override_fonts/bold_font = ExtResource("4_28isu")
+theme_override_font_sizes/normal_font_size = 20
 
-[node name="Fontes" type="Label" parent="Centro/Caixa/Conteudo"]
+[node name="Fontes" type="Label" parent="Centro/Caixa/Conteudo" unique_id=219325933]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.35, 0.28, 0.19, 1)
 theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
 
-[node name="BotaoIniciar" type="Button" parent="Centro/Caixa/Conteudo"]
+[node name="BotaoIniciar" type="Button" parent="Centro/Caixa/Conteudo" unique_id=979417960]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "INICIAR"
 
-[node name="Instrucao" type="Label" parent="Centro/Caixa/Conteudo"]
+[node name="Instrucao" type="Label" parent="Centro/Caixa/Conteudo" unique_id=1733869576]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.24, 0.15, 1)
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 
-[node name="Temporizador" type="Timer" parent="."]
+[node name="Temporizador" type="Timer" parent="." unique_id=718660423]
 unique_name_in_owner = true
 one_shot = true

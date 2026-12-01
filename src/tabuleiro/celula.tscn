@@ -1,15 +1,15 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c8smjk46rtxdy"]
 
 [ext_resource type="Script" uid="uid://ci5nly0so5n78" path="res://src/tabuleiro/celula.gd" id="1_celula"]
 
-[node name="Celula" type="Button"]
+[node name="Celula" type="Button" unique_id=1234462468]
 texture_filter = 1
 custom_minimum_size = Vector2(128, 128)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_celula")
 
-[node name="ImagemArvore" type="TextureRect" parent="."]
+[node name="ImagemArvore" type="TextureRect" parent="." unique_id=1629896754]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,7 +20,7 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BarraVida" type="HBoxContainer" parent="."]
+[node name="BarraVida" type="HBoxContainer" parent="." unique_id=1180576756]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -34,12 +34,12 @@ mouse_filter = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="IconeVida" type="TextureRect" parent="BarraVida"]
+[node name="IconeVida" type="TextureRect" parent="BarraVida" unique_id=78061375]
 layout_mode = 2
 mouse_filter = 2
 stretch_mode = 5
 
-[node name="RotuloVida" type="Label" parent="BarraVida"]
+[node name="RotuloVida" type="Label" parent="BarraVida" unique_id=1590011649]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)

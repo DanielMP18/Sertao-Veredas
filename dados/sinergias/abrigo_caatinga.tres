@@ -1,11 +1,10 @@
-[gd_resource type="Resource" script_class="DadosSinergia" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="DadosSinergia" format=3 uid="uid://c872bgg3viyoy"]
 
-[ext_resource type="Script" path="res://src/nucleo/dados_sinergia.gd" id="1_dados"]
-[ext_resource type="Script" path="res://src/nucleo/patamar_sinergia.gd" id="2_patamar"]
+[ext_resource type="Script" uid="uid://ckknbfa7fnc3k" path="res://src/nucleo/dados_sinergia.gd" id="1_dados"]
+[ext_resource type="Script" uid="uid://ca2kfen5d4qik" path="res://src/nucleo/patamar_sinergia.gd" id="2_patamar"]
 
 [sub_resource type="Resource" id="PatamarSinergia_2"]
 script = ExtResource("2_patamar")
-quantidade_minima = 2
 reducao_dano_percentual = 0.25
 resumo_efeito = "-25% dano nas Baraúnas"
 

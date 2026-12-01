@@ -1,10 +1,14 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://blyensu0b418h"]
 
-[ext_resource type="Script" path="res://src/principal/tela_inicial.gd" id="1_tela"]
-[ext_resource type="Texture2D" path="res://assets/arte/cenario/ceu_limpo.png" id="2_ceu"]
-[ext_resource type="SpriteFrames" path="res://assets/arte/cenario/fabrica_animacao.tres" id="3_fabrica"]
+[ext_resource type="Script" uid="uid://cd10muifnvdhm" path="res://src/principal/tela_inicial.gd" id="1_tela"]
+[ext_resource type="Texture2D" uid="uid://dlfjr5n4xjwqi" path="res://assets/arte/cenario/ceu_limpo.png" id="2_ceu"]
+[ext_resource type="SpriteFrames" uid="uid://cdeu0epodhiqd" path="res://assets/arte/cenario/fabrica_animacao.tres" id="3_fabrica"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu"]
+content_margin_left = 36.0
+content_margin_top = 32.0
+content_margin_right = 36.0
+content_margin_bottom = 32.0
 bg_color = Color(0.96, 0.92, 0.82, 0.94)
 border_width_left = 3
 border_width_top = 3
@@ -15,12 +19,8 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 36.0
-content_margin_top = 32.0
-content_margin_right = 36.0
-content_margin_bottom = 32.0
 
-[node name="TelaInicial" type="Control"]
+[node name="TelaInicial" type="Control" unique_id=137671297]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_tela")
 
-[node name="Ceu" type="TextureRect" parent="."]
+[node name="Ceu" type="TextureRect" parent="." unique_id=138479236]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
@@ -42,7 +42,7 @@ texture = ExtResource("2_ceu")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Sombra" type="ColorRect" parent="."]
+[node name="Sombra" type="ColorRect" parent="." unique_id=1173154609]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,14 +52,14 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.07, 0.08, 0.05, 0.42)
 
-[node name="Fabrica" type="AnimatedSprite2D" parent="."]
+[node name="Fabrica" type="AnimatedSprite2D" parent="." unique_id=686035196]
 texture_filter = 1
 position = Vector2(194, 510)
 scale = Vector2(4.5, 4.5)
 sprite_frames = ExtResource("3_fabrica")
 autoplay = "default"
 
-[node name="Centro" type="CenterContainer" parent="."]
+[node name="Centro" type="CenterContainer" parent="." unique_id=375856353]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,35 +68,36 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Caixa" type="PanelContainer" parent="Centro"]
+[node name="Caixa" type="PanelContainer" parent="Centro" unique_id=1741791808]
 custom_minimum_size = Vector2(480, 380)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_menu")
 
-[node name="Conteudo" type="VBoxContainer" parent="Centro/Caixa"]
+[node name="Conteudo" type="VBoxContainer" parent="Centro/Caixa" unique_id=1844590780]
 layout_mode = 2
 theme_override_constants/separation = 20
+alignment = 1
 
-[node name="Titulo" type="Label" parent="Centro/Caixa/Conteudo"]
+[node name="Titulo" type="RichTextLabel" parent="Centro/Caixa/Conteudo" unique_id=252942776]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.16, 0.24, 0.11, 1)
-theme_override_font_sizes/font_size = 42
+theme_override_colors/font_shadow_color = Color(0.16862746, 0.22745098, 0.13333334, 0.627451)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/normal_font_size = 60
 text = "Sertão Veredas"
+fit_content = true
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Espacador" type="Control" parent="Centro/Caixa/Conteudo"]
-custom_minimum_size = Vector2(0, 24)
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="BotaoIniciar" type="Button" parent="Centro/Caixa/Conteudo"]
+[node name="BotaoIniciar" type="Button" parent="Centro/Caixa/Conteudo" unique_id=254214472]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 58)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "INICIAR"
 
-[node name="BotaoSair" type="Button" parent="Centro/Caixa/Conteudo"]
+[node name="BotaoSair" type="Button" parent="Centro/Caixa/Conteudo" unique_id=1526799593]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(280, 58)
 layout_mode = 2

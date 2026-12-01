@@ -8,10 +8,11 @@
 [resource]
 script = ExtResource("1_dados")
 id = &"barauna"
-nome = "Barauna"
+nome = "Baraúna"
+descricao = "Alta purificação por espaço, mas frágil sob poluição intensa sem proteção."
 custo = 20
-vida_maxima = 10.0
-purificacao = 20.0
+vida_maxima = 18.0
+purificacao = 14.0
 cor = Color(0.1799201, 0.37101725, 1, 1)
 textura_saudavel = ExtResource("2_saudavel")
 textura_ferida = ExtResource("3_ferida")

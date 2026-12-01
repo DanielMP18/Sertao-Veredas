@@ -9,9 +9,10 @@
 script = ExtResource("1_dados")
 id = &"umburana"
 nome = "Umburana"
+descricao = "Árvore resistente que aguenta poluição elevada por muitas rodadas."
 custo = 15
 vida_maxima = 60.0
-purificacao = 2.75
+purificacao = 5.5
 cor = Color(0.133333, 0.545098, 0.133333, 1)
 textura_saudavel = ExtResource("2_saudavel")
 textura_ferida = ExtResource("3_ferida")

@@ -9,8 +9,9 @@
 script = ExtResource("1_dados")
 id = &"aroeira"
 nome = "Aroeira"
+descricao = "Espécie versátil e econômica, ideal para estabilizar o início da partida."
 custo = 10
-vida_maxima = 30.0
+vida_maxima = 28.0
 purificacao = 5.0
 cor = Color(0.133333, 0.545098, 0.133333, 1)
 textura_saudavel = ExtResource("2_saudavel")

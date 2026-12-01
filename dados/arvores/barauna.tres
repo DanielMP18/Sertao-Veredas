@@ -1,6 +1,9 @@
 [gd_resource type="Resource" script_class="DadosArvore" format=3 uid="uid://c0xf8851l7yr8"]
 
 [ext_resource type="Script" uid="uid://ce2eevpx6ac25" path="res://src/arvores/dados_arvore.gd" id="1_dados"]
+[ext_resource type="Texture2D" path="res://assets/arte/arvores/barauna_saudavel.png" id="2_saudavel"]
+[ext_resource type="Texture2D" path="res://assets/arte/arvores/barauna_ferida.png" id="3_ferida"]
+[ext_resource type="Texture2D" path="res://assets/arte/arvores/barauna_morrendo.png" id="4_morrendo"]
 
 [resource]
 script = ExtResource("1_dados")
@@ -10,3 +13,6 @@ custo = 20
 vida_maxima = 10.0
 purificacao = 20.0
 cor = Color(0.1799201, 0.37101725, 1, 1)
+textura_saudavel = ExtResource("2_saudavel")
+textura_ferida = ExtResource("3_ferida")
+textura_morrendo = ExtResource("4_morrendo")

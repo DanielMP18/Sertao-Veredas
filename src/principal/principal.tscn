@@ -6,9 +6,33 @@
 [ext_resource type="PackedScene" uid="uid://c5t68gp7kiica" path="res://src/interface/interface_jogo.tscn" id="4_etpjj"]
 [ext_resource type="PackedScene" path="res://src/loja/painel_loja.tscn" id="5_0xmis"]
 [ext_resource type="PackedScene" uid="uid://b142m5pe3x0k5" path="res://src/interface/painel_fim_de_jogo.tscn" id="6_0gupi"]
+[ext_resource type="Texture2D" path="res://assets/arte/cenario/ceu_alta.png" id="7_ceu"]
+[ext_resource type="SpriteFrames" path="res://assets/arte/cenario/fabrica_animacao.tres" id="8_fabrica"]
 
 [node name="Principal" type="Node" unique_id=1916342933]
 script = ExtResource("1_2a0ct")
+
+[node name="Fundo" type="CanvasLayer" parent="." unique_id=407715331]
+layer = -1
+
+[node name="Ceu" type="TextureRect" parent="Fundo" unique_id=1283920571]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_ceu")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Fabrica" type="AnimatedSprite2D" parent="Fundo" unique_id=1739204412]
+texture_filter = 1
+position = Vector2(224, 424)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("8_fabrica")
+autoplay = "default"
 
 [node name="GerenciadorJogo" type="Node" parent="." unique_id=1902740573]
 script = ExtResource("2_c3g25")
@@ -19,10 +43,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -192.0
-offset_top = -192.0
-offset_right = 192.0
-offset_bottom = 192.0
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
 

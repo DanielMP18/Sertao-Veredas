@@ -3,19 +3,28 @@ extends Button
 
 signal clicada(indice: int)
 
-const COR_VAZIA := Color(0.42, 0.33, 0.22)
+const CHAO_VAZIO := preload("res://assets/arte/tabuleiro/chao_vazio.png")
+const CHAO_DESTACADO := preload("res://assets/arte/tabuleiro/chao_destacado.png")
+const ICONE_VIDA := preload("res://assets/arte/icones/vida.png")
 
 var indice: int = -1
 var _arvore: ArvorePlantada
-var _estilo: StyleBoxFlat
+
+@onready var _imagem_arvore: TextureRect = $ImagemArvore
+@onready var _barra_vida: HBoxContainer = $BarraVida
+@onready var _rotulo_vida: Label = $BarraVida/RotuloVida
 
 
 func _ready() -> void:
-	_estilo = StyleBoxFlat.new()
-	_estilo.set_corner_radius_all(6)
-	_estilo.set_content_margin_all(8.0)
-	for nome_estilo: StringName in [&"normal", &"hover", &"pressed", &"focus"]:
-		add_theme_stylebox_override(nome_estilo, _estilo)
+	var estilo_vazio := _criar_estilo(CHAO_VAZIO)
+	var estilo_destacado := _criar_estilo(CHAO_DESTACADO)
+	add_theme_stylebox_override(&"normal", estilo_vazio)
+	add_theme_stylebox_override(&"disabled", estilo_vazio)
+	add_theme_stylebox_override(&"hover", estilo_destacado)
+	add_theme_stylebox_override(&"pressed", estilo_destacado)
+	add_theme_stylebox_override(&"hover_pressed", estilo_destacado)
+	add_theme_stylebox_override(&"focus", StyleBoxEmpty.new())
+	($BarraVida/IconeVida as TextureRect).texture = ICONE_VIDA
 	pressed.connect(_ao_pressionar)
 	_atualizar_visual()
 
@@ -54,21 +63,29 @@ func _ao_alterar_vida(_atual: float, _maxima: float) -> void:
 	_atualizar_visual()
 
 
+func _criar_estilo(textura_chao: Texture2D) -> StyleBoxTexture:
+	var estilo := StyleBoxTexture.new()
+	estilo.texture = textura_chao
+	return estilo
+
+
 func _atualizar_visual() -> void:
-	if _estilo == null:
+	if _imagem_arvore == null:
 		return
 
 	if _arvore == null:
-		text = "Vazio"
-		_estilo.bg_color = COR_VAZIA
+		_imagem_arvore.texture = null
+		_barra_vida.visible = false
+		tooltip_text = "Vazio"
 		return
 
-	text = "%s\n%s/%s" % [
-		_arvore.dados.nome,
+	_imagem_arvore.texture = _arvore.dados.textura_para_vida(_arvore.vida)
+	_barra_vida.visible = true
+	_rotulo_vida.text = "%s/%s" % [
 		_formatar_numero(_arvore.vida),
 		_formatar_numero(_arvore.dados.vida_maxima),
 	]
-	_estilo.bg_color = _arvore.dados.cor
+	tooltip_text = _arvore.dados.nome
 
 
 func _formatar_numero(valor: float) -> String:

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c5t68gp7kiica"]
 
 [ext_resource type="Script" uid="uid://bgfsjkj6bess2" path="res://src/interface/interface_jogo.gd" id="1_q62ye"]
+[ext_resource type="Texture2D" path="res://assets/arte/icones/credito.png" id="2_credito"]
+[ext_resource type="Texture2D" path="res://assets/arte/icones/poluicao.png" id="3_poluicao"]
 
 [node name="InterfaceJogo" type="Control" unique_id=2127841790]
 layout_mode = 3
@@ -35,11 +37,37 @@ theme_override_constants/separation = 32
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="RotuloCreditos" type="Label" parent="Margens/Margens/Linha" unique_id=1311039877]
+[node name="GrupoCreditos" type="HBoxContainer" parent="Margens/Margens/Linha"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="IconeCreditos" type="TextureRect" parent="Margens/Margens/Linha/GrupoCreditos"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_credito")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RotuloCreditos" type="Label" parent="Margens/Margens/Linha/GrupoCreditos" unique_id=1311039877]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="RotuloPoluicao" type="Label" parent="Margens/Margens/Linha" unique_id=4437209]
+[node name="GrupoPoluicao" type="HBoxContainer" parent="Margens/Margens/Linha"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="IconePoluicao" type="TextureRect" parent="Margens/Margens/Linha/GrupoPoluicao"]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_poluicao")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RotuloPoluicao" type="Label" parent="Margens/Margens/Linha/GrupoPoluicao" unique_id=4437209]
 unique_name_in_owner = true
 layout_mode = 2
 

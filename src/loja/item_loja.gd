@@ -42,7 +42,10 @@ func _atualizar_visual() -> void:
 	if _dados == null:
 		text = ""
 		tooltip_text = ""
+		icon = null
 		return
+
+	icon = _miniatura(_dados.textura_para_vida(_dados.vida_maxima))
 
 	text = "%s\nCusto: %d | Vida: %s | Purificação: %s" % [
 		_dados.nome,
@@ -51,6 +54,15 @@ func _atualizar_visual() -> void:
 		_formatar_numero(_dados.purificacao),
 	]
 	tooltip_text = _dados.descricao
+
+
+# Amplia a arte da árvore 2x sem borrar os pixels.
+func _miniatura(textura_arvore: Texture2D) -> Texture2D:
+	if textura_arvore == null:
+		return null
+	var imagem := textura_arvore.get_image()
+	imagem.resize(imagem.get_width() * 2, imagem.get_height() * 2, Image.INTERPOLATE_NEAREST)
+	return ImageTexture.create_from_image(imagem)
 
 
 func _formatar_numero(valor: float) -> String:

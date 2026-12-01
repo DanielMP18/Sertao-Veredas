@@ -19,7 +19,8 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [node name="ItemLoja" type="Button"]
-custom_minimum_size = Vector2(240, 64)
+texture_filter = 1
+custom_minimum_size = Vector2(240, 80)
 theme_override_styles/pressed = SubResource("StyleBoxFlat_destaque")
 toggle_mode = true
 alignment = 0

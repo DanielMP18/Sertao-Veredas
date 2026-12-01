@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://src/tabuleiro/celula.tscn" id="2_celula"]
 
 [node name="Tabuleiro" type="Control"]
-custom_minimum_size = Vector2(384, 384)
+custom_minimum_size = Vector2(400, 400)
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_tabuleiro")

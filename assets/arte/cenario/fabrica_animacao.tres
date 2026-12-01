@@ -1,6 +1,6 @@
-[gd_resource type="SpriteFrames" load_steps=10 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cdeu0epodhiqd"]
 
-[ext_resource type="Texture2D" path="res://assets/arte/cenario/fabrica_quadros.png" id="1_folha"]
+[ext_resource type="Texture2D" uid="uid://cwpyetmdmjcxb" path="res://assets/arte/cenario/fabrica_quadros.png" id="1_folha"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q0"]
 atlas = ExtResource("1_folha")
@@ -61,7 +61,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_q7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 8.333
 }]

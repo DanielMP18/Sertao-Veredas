@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b03ivandmheda"]
+
+[ext_resource type="AudioStream" uid="uid://ce2ofcuywstet" path="res://assets/audio/Zé Ramalho - Admirável Gado Novo (Instrumental) (Áudio Oficial).mp3" id="1_603xk"]
+
+[node name="Node2D" type="AudioStreamPlayer" unique_id=1155573410]
+stream = ExtResource("1_603xk")
+autoplay = true

@@ -15,10 +15,15 @@ run/main_scene="res://src/principal/tela_inicial.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+MusicPlayer="*uid://b03ivandmheda"
+
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -29,6 +34,7 @@ project/assembly_name="Sertão Veredas"
 [gui]
 
 theme/custom="uid://dephlrpi2gshh"
+theme/custom_font="uid://fuam561bo6h7"
 
 [physics]
 

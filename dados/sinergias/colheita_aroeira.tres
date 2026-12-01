@@ -1,11 +1,10 @@
-[gd_resource type="Resource" script_class="DadosSinergia" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="DadosSinergia" format=3 uid="uid://bga438yi0q3t0"]
 
-[ext_resource type="Script" path="res://src/nucleo/dados_sinergia.gd" id="1_dados"]
-[ext_resource type="Script" path="res://src/nucleo/patamar_sinergia.gd" id="2_patamar"]
+[ext_resource type="Script" uid="uid://ckknbfa7fnc3k" path="res://src/nucleo/dados_sinergia.gd" id="1_dados"]
+[ext_resource type="Script" uid="uid://ca2kfen5d4qik" path="res://src/nucleo/patamar_sinergia.gd" id="2_patamar"]
 
 [sub_resource type="Resource" id="PatamarSinergia_2"]
 script = ExtResource("2_patamar")
-quantidade_minima = 2
 bonus_creditos = 1
 resumo_efeito = "+1 crédito/rodada"
 
@@ -20,7 +19,5 @@ script = ExtResource("1_dados")
 id = &"colheita_aroeira"
 nome = "Colheita da Aroeira"
 descricao = "Aroeiras em grupo geram créditos ambientais adicionais por rodada."
-tipo = 0
 especies_requeridas = Array[StringName]([&"aroeira"])
-alcance = 0
 patamares = Array[ExtResource("2_patamar")]([SubResource("PatamarSinergia_2"), SubResource("PatamarSinergia_4")])

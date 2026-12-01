@@ -58,6 +58,25 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tooltip"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.9529412, 0.9098039, 0.8039216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4509804, 0.30980393, 0.16470589, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
 [resource]
 default_font_size = 18
 Button/colors/font_disabled_color = Color(0.8156863, 0.8156863, 0.7529412, 1)
@@ -68,3 +87,7 @@ Button/styles/normal = SubResource("StyleBoxFlat_obq51")
 Button/styles/pressed = SubResource("StyleBoxFlat_8xeed")
 Label/colors/font_color = Color(0.18039216, 0.14117648, 0.08627451, 1)
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_fyae1")
+TooltipLabel/colors/font_color = Color(0.16078432, 0.12156863, 0.07058824, 1)
+TooltipLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+TooltipLabel/font_sizes/font_size = 15
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_tooltip")

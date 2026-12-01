@@ -76,7 +76,7 @@ func _atualizar_visual() -> void:
 	if _arvore == null:
 		_imagem_arvore.texture = null
 		_barra_vida.visible = false
-		tooltip_text = "Vazio"
+		tooltip_text = "Espaço vazio — selecione uma semente na loja e clique para plantar."
 		return
 
 	_imagem_arvore.texture = _arvore.dados.textura_para_vida(_arvore.vida)
@@ -85,7 +85,7 @@ func _atualizar_visual() -> void:
 		_formatar_numero(_arvore.vida),
 		_formatar_numero(_arvore.dados.vida_maxima),
 	]
-	tooltip_text = _arvore.dados.nome
+	tooltip_text = _arvore.dados.formatar_tooltip_tabuleiro(_arvore.vida)
 
 
 func _formatar_numero(valor: float) -> String:

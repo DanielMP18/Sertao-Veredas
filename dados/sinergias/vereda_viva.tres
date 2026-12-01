@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DadosSinergia" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/nucleo/dados_sinergia.gd" id="1_dados"]
+[ext_resource type="Script" path="res://src/nucleo/patamar_sinergia.gd" id="2_patamar"]
+
+[sub_resource type="Resource" id="PatamarSinergia_3"]
+script = ExtResource("2_patamar")
+quantidade_minima = 3
+bonus_purificacao_percentual = 0.12
+reducao_dano_percentual = 0.1
+bonus_creditos = 2
+resumo_efeito = "+12% purif., -10% dano, +2 créd."
+
+[resource]
+script = ExtResource("1_dados")
+id = &"vereda_viva"
+nome = "Vereda Viva"
+descricao = "Reunir Aroeira, Umburana e Baraúna fortalece todo o ecossistema."
+tipo = 1
+especies_requeridas = Array[StringName]([&"aroeira", &"umburana", &"barauna"])
+alcance = 0
+patamares = Array[ExtResource("2_patamar")]([SubResource("PatamarSinergia_3")])

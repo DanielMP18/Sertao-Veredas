@@ -9,7 +9,7 @@ signal celula_pressionada(indice: int)
 
 var _celulas: Array[Celula] = []
 
-@onready var _grade: GridContainer = $Grade
+@onready var _grade: GridContainer = %Grade
 
 
 func _ready() -> void:
@@ -44,7 +44,7 @@ func obter_arvores() -> Array[ArvorePlantada]:
 	return arvores
 
 
-func aplicar_dano(quantidade: float) -> Array[ArvorePlantada]:
+func aplicar_dano(quantidade: float, resumo_sinergias: ResumoSinergias = null) -> Array[ArvorePlantada]:
 	var mortas: Array[ArvorePlantada] = []
 	if quantidade <= 0.0:
 		return mortas
@@ -53,7 +53,10 @@ func aplicar_dano(quantidade: float) -> Array[ArvorePlantada]:
 		var arvore := celula.obter_arvore()
 		if arvore == null:
 			continue
-		arvore.receber_dano(quantidade)
+		var multiplicador: float = 1.0
+		if resumo_sinergias != null and arvore.dados != null:
+			multiplicador = resumo_sinergias.obter_multiplicador_dano(arvore.dados.id)
+		arvore.receber_dano(quantidade * multiplicador)
 		if arvore.esta_morta():
 			celula.remover_arvore()
 			mortas.append(arvore)

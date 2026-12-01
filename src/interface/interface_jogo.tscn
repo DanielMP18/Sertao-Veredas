@@ -4,6 +4,22 @@
 [ext_resource type="Texture2D" path="res://assets/arte/icones/credito.png" id="2_credito"]
 [ext_resource type="Texture2D" path="res://assets/arte/icones/poluicao.png" id="3_poluicao"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rodape"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.13333334, 0.101960786, 0.07450981, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.627451, 0.4392157, 0.23529412, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="InterfaceJogo" type="Control" unique_id=2127841790]
 layout_mode = 3
 anchors_preset = 15
@@ -24,10 +40,10 @@ grow_horizontal = 2
 
 [node name="Margens" type="MarginContainer" parent="Margens" unique_id=258678958]
 layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 10
 
 [node name="Linha" type="HBoxContainer" parent="Margens/Margens" unique_id=459155904]
 layout_mode = 2
@@ -94,22 +110,92 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 14
 
-[node name="Textos" type="VBoxContainer" parent="Rodape" unique_id=186842011]
+[node name="PainelRodape" type="PanelContainer" parent="Rodape"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rodape")
+
+[node name="Textos" type="VBoxContainer" parent="Rodape/PainelRodape" unique_id=186842011]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="RotuloMensagem" type="Label" parent="Rodape/Textos" unique_id=2096646947]
+[node name="RotuloMensagem" type="Label" parent="Rodape/PainelRodape/Textos" unique_id=2096646947]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8627451, 0.4509804, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="RotuloResumo" type="Label" parent="Rodape/Textos" unique_id=1326999446]
+[node name="RotuloResumo" type="Label" parent="Rodape/PainelRodape/Textos" unique_id=1326999446]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9882353, 0.96862745, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.04, 0.02, 0.85)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="PainelSinergias" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -384.0
+offset_top = 424.0
+offset_right = -24.0
+offset_bottom = 622.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 0
+
+[node name="MargensSinergias" type="MarginContainer" parent="PainelSinergias"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="ColunaSinergias" type="VBoxContainer" parent="PainelSinergias/MargensSinergias"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CabecalhoSinergias" type="HBoxContainer" parent="PainelSinergias/MargensSinergias/ColunaSinergias"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TituloSinergias" type="Label" parent="PainelSinergias/MargensSinergias/ColunaSinergias/CabecalhoSinergias"]
+layout_mode = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+text = "Sinergias"
+
+[node name="BotaoInfoSinergias" type="Button" parent="PainelSinergias/MargensSinergias/ColunaSinergias/CabecalhoSinergias"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+tooltip_text = "Abrir guia detalhado de todas as sinergias"
+theme_override_font_sizes/font_size = 16
+text = "i"
+
+[node name="RolagemSinergias" type="ScrollContainer" parent="PainelSinergias/MargensSinergias/ColunaSinergias"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ListaSinergias" type="VBoxContainer" parent="PainelSinergias/MargensSinergias/ColunaSinergias/RolagemSinergias"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4

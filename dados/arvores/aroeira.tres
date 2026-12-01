@@ -9,7 +9,10 @@
 script = ExtResource("1_dados")
 id = &"aroeira"
 nome = "Aroeira"
+nome_cientifico = "Myracrodruon urundeuva"
 descricao = "Espécie versátil e econômica, ideal para estabilizar o início da partida."
+descricao_real = "Árvore nativa da Caatinga e do Cerrado, famosa pela madeira extremamente resistente e pelo uso tradicional de sua casca com propriedades anti-inflamatórias e cicatrizantes."
+curiosidades = "• Pode viver mais de 100 anos e atingir até 20 metros de altura.\n• Na seca, perde as folhas para economizar água e rebrota rapidamente com as chuvas.\n• Já figurou em listas de espécies ameaçadas devido à exploração predatória da madeira."
 custo = 10
 vida_maxima = 28.0
 purificacao = 5.0

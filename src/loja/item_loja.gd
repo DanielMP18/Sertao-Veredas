@@ -53,7 +53,7 @@ func _atualizar_visual() -> void:
 		_formatar_numero(_dados.vida_maxima),
 		_formatar_numero(_dados.purificacao),
 	]
-	tooltip_text = _dados.descricao
+	tooltip_text = _dados.formatar_tooltip_loja()
 
 
 # Amplia a arte da árvore 2x sem borrar os pixels.

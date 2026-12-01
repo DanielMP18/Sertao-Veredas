@@ -9,7 +9,10 @@
 script = ExtResource("1_dados")
 id = &"umburana"
 nome = "Umburana"
+nome_cientifico = "Amburana cearensis"
 descricao = "Árvore resistente que aguenta poluição elevada por muitas rodadas."
+descricao_real = "Espécie símbolo da Caatinga conhecida pelo tronco avermelhado que descasca em lâminas e pelo aroma adocicado de cumarina na casca e nas sementes."
+curiosidades = "• Suas sementes aladas são dispersas pelo vento e muito usadas na medicina popular do Nordeste.\n• Armazena reservas no tronco e nas raízes, resistindo bem a longos períodos de estiagem.\n• Está vulnerável à extinção pela perda de habitat e pelo corte seletivo."
 custo = 15
 vida_maxima = 60.0
 purificacao = 5.5

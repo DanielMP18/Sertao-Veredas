@@ -8,15 +8,15 @@
 
 O projeto conecta mecânicas de estratégia à educação ambiental, com foco em dois Objetivos de Desenvolvimento Sustentável da ONU:
 
-### ODS 13 — Ação contra a mudança global do clima *(foco principal)*
-A mecânica central do jogo gira em torno do **acúmulo progressivo de CO₂** gerado continuamente a cada rodada (representado pela fábrica no cenário) e da necessidade de mitigação ativa por meio do sequestro de carbono.
-- **Urgência climática**: a emissão de poluentes cresce a cada turno; adiar o reflorestamento aumenta o CO₂ acumulado e amplifica o dano sofrido por todo o ecossistema.
-- **Mitigação contínua**: quanto mais poluição as árvores conseguem purificar, menor é o dano residual sobre o próprio reflorestamento, ilustrando a importância de agir rápido e em escala.
-
-### ODS 15 — Vida terrestre *(foco complementar)*
+### ODS 15 — Vida terrestre *(foco principal)*
 O jogo valoriza a conservação, a recuperação e a biodiversidade da **Caatinga**, bioma exclusivamente brasileiro ameaçado pelo desmatamento e pela desertificação.
 - **Espécies nativas reais**: todas as árvores jogáveis (**Aroeira**, **Umburana** e **Baraúna**) são espécies nativas da Caatinga ameaçadas ou vulneráveis, acompanhadas de nome científico, descrição real e curiosidades em tooltips educativos.
 - **Conscientização baseada em dados**: a tela de abertura apresenta um texto educativo com dados reais sobre perda de vegetação nativa, regeneração e risco de desertificação no Brasil (fontes: **MapBiomas, Coleção 11** e **INSA/Sudene**).
+
+### ODS 13 — Ação contra a mudança global do clima *(foco complementar)*
+A mecânica central do jogo gira em torno do **acúmulo progressivo de CO₂** gerado continuamente a cada rodada (representado pela fábrica no cenário) e da necessidade de mitigação ativa por meio do sequestro de carbono.
+- **Urgência climática**: a emissão de poluentes cresce a cada turno; adiar o reflorestamento aumenta o CO₂ acumulado e amplifica o dano sofrido por todo o ecossistema.
+- **Mitigação contínua**: quanto mais poluição as árvores conseguem purificar, menor é o dano residual sobre o próprio reflorestamento, ilustrando a importância de agir rápido e em escala.
 
 ---
 
@@ -107,6 +107,9 @@ Sertao-Veredas/
 ---
 
 ## Como Executar e Testar
+### Método mais rápido
+1. Instale o executável na aba de releases desse repositório.
+2. Abra o executável.
 
 ### Executando o jogo
 1. Instale o **Godot 4** (projeto configurado com o renderizador `GL Compatibility`).

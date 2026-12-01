@@ -21,6 +21,7 @@ const TONS_FABRICA: Array[Color] = [
 @onready var tabuleiro: Tabuleiro = $Tabuleiro
 @onready var interface: InterfaceJogo = $CamadaInterface/InterfaceJogo
 @onready var loja: PainelLoja = $CamadaInterface/PainelLoja
+@onready var modal_sinergias: ModalSinergias = $CamadaInterface/ModalSinergias
 @onready var painel_fim: PainelFimDeJogo = $CamadaInterface/PainelFimDeJogo
 @onready var ceu: TextureRect = $Fundo/Ceu
 @onready var fabrica: AnimatedSprite2D = $Fundo/Fabrica
@@ -29,12 +30,14 @@ const TONS_FABRICA: Array[Color] = [
 func _ready() -> void:
 	gerenciador.configurar(CONFIG_JOGO, tabuleiro, CATALOGO, CATALOGO_SINERGIAS)
 	loja.configurar(CATALOGO)
+	modal_sinergias.configurar(CATALOGO_SINERGIAS, CATALOGO)
 	interface.vincular_estado(gerenciador.estado)
 	loja.atualizar_disponibilidade(gerenciador.estado.creditos)
 
 	loja.arvore_escolhida.connect(gerenciador.selecionar_arvore)
 	tabuleiro.celula_pressionada.connect(gerenciador.tentar_plantar)
 	interface.avancar_rodada_pressionado.connect(gerenciador.avancar_rodada)
+	interface.sinergias_info_pressionado.connect(modal_sinergias.abrir)
 	gerenciador.plantio_falhou.connect(interface.mostrar_mensagem)
 	gerenciador.rodada_resolvida.connect(interface.mostrar_resultado_rodada)
 	gerenciador.jogo_finalizado.connect(painel_fim.mostrar_resumo)

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b142m5pe3x0k5" path="res://src/interface/painel_fim_de_jogo.tscn" id="6_0gupi"]
 [ext_resource type="Texture2D" path="res://assets/arte/cenario/ceu_alta.png" id="7_ceu"]
 [ext_resource type="SpriteFrames" path="res://assets/arte/cenario/fabrica_animacao.tres" id="8_fabrica"]
+[ext_resource type="PackedScene" path="res://src/interface/modal_sinergias.tscn" id="9_modal"]
 
 [node name="Principal" type="Node" unique_id=1916342933]
 script = ExtResource("1_2a0ct")
@@ -65,5 +66,7 @@ offset_top = -29.0
 offset_bottom = 29.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="ModalSinergias" parent="CamadaInterface" instance=ExtResource("9_modal")]
 
 [node name="PainelFimDeJogo" parent="CamadaInterface" unique_id=1829169387 instance=ExtResource("6_0gupi")]

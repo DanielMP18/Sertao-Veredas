@@ -2,6 +2,7 @@ class_name InterfaceJogo
 extends Control
 
 signal avancar_rodada_pressionado
+signal sinergias_info_pressionado
 
 @export var duracao_mensagem: float = 3.0
 
@@ -15,10 +16,12 @@ var _estado: EstadoJogo
 @onready var rotulo_mensagem: Label = %RotuloMensagem
 @onready var timer_mensagem: Timer = %TimerMensagem
 @onready var lista_sinergias: VBoxContainer = %ListaSinergias
+@onready var botao_info_sinergias: Button = %BotaoInfoSinergias
 
 
 func _ready() -> void:
 	botao_avancar.pressed.connect(_ao_pressionar_avancar)
+	botao_info_sinergias.pressed.connect(_ao_pressionar_info_sinergias)
 	timer_mensagem.one_shot = true
 	timer_mensagem.timeout.connect(_ao_expirar_mensagem)
 	rotulo_resumo.text = ""
@@ -89,6 +92,10 @@ func _ao_pressionar_avancar() -> void:
 	avancar_rodada_pressionado.emit()
 
 
+func _ao_pressionar_info_sinergias() -> void:
+	sinergias_info_pressionado.emit()
+
+
 func _ao_expirar_mensagem() -> void:
 	rotulo_mensagem.text = ""
 
@@ -111,7 +118,7 @@ func _exibir_sinergias(resumo: ResumoSinergias) -> void:
 			estado_sinergia.texto_progresso(),
 			estado_sinergia.texto_efeito(),
 		]
-		_adicionar_item_sinergia(texto, Color(0.16, 0.36, 0.12))
+		_adicionar_item_sinergia(texto, Color(0.16, 0.36, 0.12), estado_sinergia.formatar_tooltip())
 		exibidas += 1
 
 	for estado_sinergia: EstadoSinergia in resumo.estados:
@@ -121,18 +128,22 @@ func _exibir_sinergias(resumo: ResumoSinergias) -> void:
 			estado_sinergia.dados.nome,
 			estado_sinergia.texto_progresso(),
 		]
-		_adicionar_item_sinergia(texto, Color(0.42, 0.36, 0.28))
+		_adicionar_item_sinergia(texto, Color(0.42, 0.36, 0.28), estado_sinergia.formatar_tooltip())
 		exibidas += 1
 
 	if exibidas == 0:
 		_adicionar_item_sinergia("Plante árvores para ativar sinergias.", Color(0.42, 0.36, 0.28))
 
 
-func _adicionar_item_sinergia(texto: String, cor: Color) -> void:
+func _adicionar_item_sinergia(texto: String, cor: Color, tooltip: String = "") -> void:
 	var rotulo := Label.new()
 	rotulo.text = texto
 	rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if tooltip.is_empty():
+		rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	else:
+		rotulo.tooltip_text = tooltip
+		rotulo.mouse_filter = Control.MOUSE_FILTER_PASS
 	rotulo.add_theme_font_size_override(&"font_size", 14)
 	rotulo.add_theme_color_override(&"font_color", cor)
 	lista_sinergias.add_child(rotulo)

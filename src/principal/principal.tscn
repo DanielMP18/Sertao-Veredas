@@ -30,8 +30,8 @@ stretch_mode = 6
 
 [node name="Fabrica" type="AnimatedSprite2D" parent="Fundo" unique_id=1739204412]
 texture_filter = 1
-position = Vector2(224, 424)
-scale = Vector2(4, 4)
+position = Vector2(194, 424)
+scale = Vector2(4.5, 4.5)
 sprite_frames = ExtResource("8_fabrica")
 autoplay = "default"
 
@@ -44,10 +44,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -200.0
-offset_right = 200.0
-offset_bottom = 200.0
+offset_left = -252.0
+offset_top = -234.0
+offset_right = 184.0
+offset_bottom = 202.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -56,16 +56,17 @@ grow_vertical = 2
 [node name="InterfaceJogo" parent="CamadaInterface" unique_id=2127841790 instance=ExtResource("4_etpjj")]
 
 [node name="PainelLoja" parent="CamadaInterface" unique_id=924869857 instance=ExtResource("5_0xmis")]
-anchors_preset = 6
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 0.5
+anchor_top = 0.0
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -29.0
-offset_bottom = 29.0
+anchor_bottom = 0.0
+offset_left = -384.0
+offset_top = 76.0
+offset_right = -24.0
+offset_bottom = 414.0
 grow_horizontal = 0
-grow_vertical = 2
+grow_vertical = 1
 
 [node name="ModalSinergias" parent="CamadaInterface" instance=ExtResource("9_modal")]
 

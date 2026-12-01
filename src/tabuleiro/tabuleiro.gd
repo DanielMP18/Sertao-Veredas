@@ -9,7 +9,7 @@ signal celula_pressionada(indice: int)
 
 var _celulas: Array[Celula] = []
 
-@onready var _grade: GridContainer = $Grade
+@onready var _grade: GridContainer = %Grade
 
 
 func _ready() -> void:

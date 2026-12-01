@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" path="res://src/loja/item_loja.tscn" id="2_item"]
 
 [node name="PainelLoja" type="PanelContainer"]
-custom_minimum_size = Vector2(280, 0)
+custom_minimum_size = Vector2(360, 0)
 script = ExtResource("1_painel")
 cena_item = ExtResource("2_item")
 

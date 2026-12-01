@@ -14,6 +14,7 @@ var _estado: EstadoJogo
 @onready var botao_avancar: Button = %BotaoAvancar
 @onready var rotulo_resumo: Label = %RotuloResumo
 @onready var rotulo_mensagem: Label = %RotuloMensagem
+@onready var painel_rodape: PanelContainer = %PainelRodape
 @onready var timer_mensagem: Timer = %TimerMensagem
 @onready var lista_sinergias: VBoxContainer = %ListaSinergias
 @onready var botao_info_sinergias: Button = %BotaoInfoSinergias
@@ -26,6 +27,7 @@ func _ready() -> void:
 	timer_mensagem.timeout.connect(_ao_expirar_mensagem)
 	rotulo_resumo.text = ""
 	rotulo_mensagem.text = ""
+	_atualizar_visibilidade_rodape()
 
 
 func vincular_estado(estado: EstadoJogo) -> void:
@@ -61,10 +63,12 @@ func mostrar_resultado_rodada(resultado: ResultadoRodada) -> void:
 	if resultado.sinergias_ativas.size() > 0:
 		resumo += " | Sinergias: %s" % ", ".join(resultado.sinergias_ativas)
 	rotulo_resumo.text = resumo
+	_atualizar_visibilidade_rodape()
 
 
 func mostrar_mensagem(texto: String) -> void:
 	rotulo_mensagem.text = texto
+	_atualizar_visibilidade_rodape()
 	timer_mensagem.start(duracao_mensagem)
 
 
@@ -84,8 +88,10 @@ func _ao_alterar_situacao(situacao: EstadoJogo.Situacao) -> void:
 	var jogando: bool = situacao == EstadoJogo.Situacao.JOGANDO
 	botao_avancar.disabled = not jogando
 	if jogando:
-		rotulo_resumo.text = ""
+		var numero_rodada: int = _estado.rodada if _estado != null else 1
+		rotulo_resumo.text = "Rodada %d — Selecione uma semente na loja e clique no tabuleiro para plantar." % numero_rodada
 		rotulo_mensagem.text = ""
+		_atualizar_visibilidade_rodape()
 
 
 func _ao_pressionar_avancar() -> void:
@@ -98,6 +104,17 @@ func _ao_pressionar_info_sinergias() -> void:
 
 func _ao_expirar_mensagem() -> void:
 	rotulo_mensagem.text = ""
+	_atualizar_visibilidade_rodape()
+
+
+func _atualizar_visibilidade_rodape() -> void:
+	if painel_rodape == null:
+		return
+	var tem_mensagem := not rotulo_mensagem.text.is_empty()
+	var tem_resumo := not rotulo_resumo.text.is_empty()
+	rotulo_mensagem.visible = tem_mensagem
+	rotulo_resumo.visible = tem_resumo
+	painel_rodape.visible = tem_mensagem or tem_resumo
 
 
 func _exibir_sinergias(resumo: ResumoSinergias) -> void:
